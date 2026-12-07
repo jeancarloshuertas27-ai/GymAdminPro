@@ -172,6 +172,7 @@ La Feature 004 completa el ecosistema operativo y la experiencia de usuario de *
 
 #### Bloque B: Sitio Recepción (`/recepcion`)
 - **FR-010**: El sistema DEBE incluir en `/recepcion` el módulo "Manejar Rutinas" con idénticas capacidades de búsqueda por DNI de 8 dígitos y reasignación mediante lista desplegable de rutinas preconfiguradas.
+  > **Nota de trazabilidad (Feature 005)**: En producción ([`specs/005-produccion-y-despliegue/`](../005-produccion-y-despliegue/spec.md)), el módulo "Manejar Rutinas" de Recepción incluye además un visor desplegable de solo lectura (`RoutineViewer`) para consultar los días y ejercicios de cada plantilla sin permisos de edición.
 - **FR-011**: La pantalla principal de Recepción DEBE mostrar una sección o banner de alerta en vivo cuando un socio presione "Llamar Coach" desde su celular.
 - **FR-012**: La alerta de "Llamar Coach" DEBE especificar claramente: Nombre completo del miembro y Número de máquina o estación donde se encuentra ubicado.
 - **FR-013**: Cada alerta de "Llamar Coach" DEBE contar con un botón interactivo para "Marcar como Atendida" o cerrar la notificación, actualizando su estado en la base de datos compartida para que también se refleje en Administración.
@@ -185,6 +186,7 @@ La Feature 004 completa el ecosistema operativo y la experiencia de usuario de *
 - **FR-019**: Las rutinas creadas por el miembro en "Crear Rutina Personal" DEBEN guardarse como privadas vinculadas exclusivamente a su cuenta (`usuario_id`), impidiendo que aparezcan o puedan ser modificadas desde los catálogos globales de Administrador y Recepción.
 - **FR-020**: El portal del miembro DEBE incluir la función "Llamar Coach" (con selector de máquina y notificación). Mientras la solicitud se encuentre en estado pendiente, el portal DEBE desplegar una tarjeta de estado activo ("Coach solicitado en Máquina X...") e inhabilitar nuevos envíos simultáneos, incluyendo un botón interactivo "Cancelar solicitud" para anular la alerta antes de su atención en sala.
 - **FR-021**: El portal del miembro DEBE incorporar una vista de "Ayuda con IA" tipo chat conectada al backend con la API de Google Gemini (vía `GEMINI_API_KEY`) y con un motor de respaldo local preentrenado con el catálogo de máquinas y biomecánica deportiva para responder siempre con fluidez en español de Perú.
+  > **Nota de trazabilidad (Feature 005)**: En producción ([`specs/005-produccion-y-despliegue/`](../005-produccion-y-despliegue/spec.md)), el chat "Ayuda con IA" se sirve desde `POST /api/miembro/ayuda-ia` (manteniendo compatibilidad con `/api/asistente-ia/consultar`) con autodetección y cascada resiliente de modelos Gemini ante errores `404`/`429`/`503`, inyección de zona horaria oficial `America/Lima` y rechazo estricto de consultas ajenas al ámbito deportivo.
 - **FR-022**: La sección móvil de entrenamiento `/miembro/rutina` DEBE incorporar un selector de pestañas superior (`Rutina Asignada` / `Mi Rutina Privada`) para alternar limpiamente entre ambas modalidades sin mezclar datos.
 
 #### Bloque D: Experiencia de Usuario y Simplicidad Visual

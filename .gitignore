@@ -47,7 +47,8 @@ uploads/*
 !uploads/banners/.gitkeep
 !uploads/productos/.gitkeep
 
-# Temporales y caché
+# Temporales, paquetes comprimidos y caché
+*.zip
 .temp/
 tmp/
 .cache/
